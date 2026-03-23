@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100 p-6">
+
+<div class="flex justify-between items-center mb-6">
+  <h2 class="text-2xl font-bold text-gray-800">Employee Dashboard</h2>
+  <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg">
+    Logout
+  </button>
+</div>
+
+<div class="bg-white p-6 rounded-2xl shadow-md mb-6">
+  <h3 class="text-lg font-semibold mb-4">Apply for Leave</h3>
+
+  <input id="type" placeholder="Leave Type" class="w-full p-2 mb-2 border rounded"/>
+  <input id="start" type="date" class="w-full p-2 mb-2 border rounded"/>
+  <input id="end" type="date" class="w-full p-2 mb-2 border rounded"/>
+  <input id="reason" placeholder="Reason" class="w-full p-2 mb-2 border rounded"/>
+
+  <button onclick="applyLeave()" class="w-full bg-indigo-500 text-white p-2 rounded">
+    Apply Leave
+  </button>
+</div>
+
+<div id="leaves"></div>
+<script>
+const user = JSON.parse(localStorage.getItem("currentUser"));
+
+function applyLeave() {
+  let leaves = JSON.parse(localStorage.getItem("leaves")) || [];
+
+  const newLeave = {
+    id: Date.now(),
+    user: user.email,
+    name: user.name,
+    leaveType: document.getElementById("type").value,
+    startDate: document.getElementById("start").value,
+    endDate: document.getElementById("end").value,
+    reason: document.getElementById("reason").value,
+    status: "Pending"
+  };
+
+  leaves.push(newLeave);
+
+  localStorage.setItem("leaves", JSON.stringify(leaves));
+
+  alert("Leave Applied!");
+  load();
+}
+
+function load() {
+  let leaves = JSON.parse(localStorage.getItem("leaves")) || [];
+  const myLeaves = leaves.filter(l => l.user === user.email);
+
+  document.getElementById("leaves").innerHTML =
+    myLeaves.map(l => `
+      <div class="bg-white p-4 rounded-xl shadow mb-3 flex justify-between">
+        <div>
+          <p class="font-semibold">${l.leaveType}</p>
+          <p>${l.startDate} → ${l.endDate}</p>
+          <p>${l.reason}</p>
+        </div>
+
+        <span class="px-3 py-1 rounded-full ${
+          l.status === 'Approved' ? 'bg-green-100 text-green-600' :
+          l.status === 'Rejected' ? 'bg-red-100 text-red-600' :
+          'bg-yellow-100 text-yellow-600'
+        }">
+          ${l.status}
+        </span>
+      </div>
+    `).join("");
+}
+
+function logout() {
+ // localStorage.clear();
+  window.location.href = "login.html";
+}
+
+load();
+</script>
+
+</body>
+</html>

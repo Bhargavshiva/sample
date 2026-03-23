@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500">
+
+<div class="bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-xl w-96">
+
+  <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">
+    Create Account
+  </h2>
+
+  <p id="errorMsg" class="text-red-500 text-sm mb-3 text-center"></p>
+
+  <input id="name" placeholder="Full Name"
+    class="w-full mb-3 p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-400"/>
+
+  <input id="email" placeholder="Email Address"
+    class="w-full mb-3 p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-400"/>
+
+  <input id="password" type="password" placeholder="Password"
+    class="w-full mb-3 p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-400"/>
+
+  <select id="role"
+    class="w-full mb-4 p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-400">
+    <option value="employee">Employee</option>
+    <option value="employer">Employer</option>
+  </select>
+
+  <button onclick="signup()"
+    class="w-full py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-semibold rounded-lg shadow-md">
+    Sign Up
+  </button>
+
+  <p class="text-sm text-center mt-4 text-gray-600">
+    Already have an account?
+    <a href="login.html" class="text-indigo-500 font-medium hover:underline">
+      Login
+    </a>
+  </p>
+
+</div>
+
+<script>
+function signup() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const role = document.getElementById("role").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (!name || !email || !password) {
+    errorMsg.innerText = "Please fill in all fields.";
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  if (users.find(u => u.email === email)) {
+    errorMsg.innerText = "Email already exists.";
+    return;
+  }
+
+  users.push({ name, email, password, role });
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Signup successful");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
